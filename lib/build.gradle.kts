@@ -7,9 +7,27 @@ plugins {
 repositories {
     mavenCentral()
     mavenLocal()
+    maven {
+        name = "GitHubPackagesBuildPlatform"
+        url = uri("https://maven.pkg.github.com/venture-falcon/build-platform")
+        credentials {
+            username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GPR_USER")
+            password = providers.gradleProperty("gpr.token").orNull ?: System.getenv("GPR_TOKEN")
+        }
+        content { includeGroup("io.nexure") }
+    }
 }
 
+val bomAlignment: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = false
+}
+configurations.matching {
+    it.name in setOf("compileClasspath", "runtimeClasspath", "testCompileClasspath", "testRuntimeClasspath")
+}.configureEach { extendsFrom(bomAlignment) }
+
 dependencies {
+    bomAlignment(platform(libs.nexure.security.bom))
     implementation(platform(libs.kotlin.bom))
     implementation(libs.bundles.kotlin)
     testImplementation(libs.bundles.test)
