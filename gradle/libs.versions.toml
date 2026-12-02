@@ -1,6 +1,8 @@
 [versions]
+security-bom = "0.2.0"
 kotlin = "2.3.10"
 [libraries]
+nexure-security-bom = { module = "io.nexure:security-bom", version.ref = "security-bom" }
 kotlin_bom = { group = "org.jetbrains.kotlin", name = "kotlin-bom", version.ref = "kotlin" }
 kotlin_stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8", version.ref = "kotlin" }
 kotlin_test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
