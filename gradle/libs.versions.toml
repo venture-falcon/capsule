@@ -1,5 +1,5 @@
 [versions]
-security-bom = "0.2.0"
+security-bom = "0.2.2"
 kotlin = "2.3.10"
 [libraries]
 nexure-security-bom = { module = "io.nexure:security-bom", version.ref = "security-bom" }
